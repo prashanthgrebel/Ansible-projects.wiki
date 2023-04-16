@@ -1,3 +1,4 @@
+ ## ADD USERS TO SUDOERS FILE###
 ---
  - hosts: servers_test
    user: prashanthg
@@ -10,7 +11,7 @@
       user: name={{ item }} update_password=always password={{ '9246' | password_hash('sha512') }}     
       with_items:
         - [ 'prashanthg','pavan','sreedhar' ]
- ## ADD USERS TO SUDOERS FILE###
+
     - name: adding users to sudoers file
       lineinfile: 
         path: /etc/sudoers
